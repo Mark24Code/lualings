@@ -158,7 +158,7 @@ end)
 
 -- Test 4: Hint system
 test("hints exist for exercise 1", function()
-    local content = runner.read_file(repo_root .. "hints/01_values_and_types.md")
+    local content = runner.read_file(repo_root .. "hints/001_values_and_types.md")
     assert_true(content ~= nil, "hint file should exist")
     assert_true(content:find("Hint 1"), "should contain Hint 1")
 end)
@@ -170,7 +170,7 @@ test("hints exist for exercise 100", function()
 end)
 
 test("explanation exists for exercise 1", function()
-    local content = runner.read_file(repo_root .. "explanations/01_values_and_types.md")
+    local content = runner.read_file(repo_root .. "explanations/001_values_and_types.md")
     assert_true(content ~= nil, "explanation file should exist")
     assert_true(content:find("type"), "should explain type()")
 end)
@@ -213,7 +213,7 @@ end)
 
 -- Test 6: Runner commands
 test("runner can read exercise files", function()
-    local code = runner.read_file(repo_root .. "lessons/01_values_and_types.lua")
+    local code = runner.read_file(repo_root .. "lessons/001_values_and_types.lua")
     assert_true(code ~= nil, "should read exercise file")
     assert_true(#code > 0, "file should not be empty")
 end)
@@ -221,7 +221,7 @@ end)
 test("runner discovers all hint files", function()
     local exercises = runner.discover_exercises()
     for _, ex in ipairs(exercises) do
-        local hint_path = runner.get_hints_dir() .. string.format("%02d", ex.number) .. "_" .. ex.slug .. ".md"
+        local hint_path = runner.get_hints_dir() .. string.format("%03d", ex.number) .. "_" .. ex.slug .. ".md"
         local content = runner.read_file(hint_path)
         assert_true(content ~= nil, "hint missing for " .. ex.filename)
     end
@@ -230,7 +230,7 @@ end)
 test("runner discovers all explanation files", function()
     local exercises = runner.discover_exercises()
     for _, ex in ipairs(exercises) do
-        local expl_path = runner.get_explanations_dir() .. string.format("%02d", ex.number) .. "_" .. ex.slug .. ".md"
+        local expl_path = runner.get_explanations_dir() .. string.format("%03d", ex.number) .. "_" .. ex.slug .. ".md"
         local content = runner.read_file(expl_path)
         assert_true(content ~= nil, "explanation missing for " .. ex.filename)
     end

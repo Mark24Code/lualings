@@ -93,7 +93,7 @@ function M.show_hint(exercise_num, hint_level)
         print("Exercise " .. exercise_num .. " not found.")
         return
     end
-    local hint_file = hints_dir .. string.format("%02d", exercise_num) .. "_" .. ex.slug .. ".md"
+    local hint_file = hints_dir .. string.format("%03d", exercise_num) .. "_" .. ex.slug .. ".md"
     local content = M.read_file(hint_file)
     if not content then
         print("No hints available for exercise " .. exercise_num .. ".")
@@ -145,7 +145,7 @@ function M.show_explanation(exercise_num)
         print("Exercise " .. exercise_num .. " not found.")
         return
     end
-    local expl_file = explanations_dir .. string.format("%02d", exercise_num) .. "_" .. ex.slug .. ".md"
+    local expl_file = explanations_dir .. string.format("%03d", exercise_num) .. "_" .. ex.slug .. ".md"
     local content = M.read_file(expl_file)
     if not content then
         print("No explanation available for exercise " .. exercise_num .. ".")
@@ -161,7 +161,7 @@ function M.run_exercise(exercise_num)
         return false
     end
     print("═══════════════════════════════════════════════════════════════")
-    print("  Exercise " .. string.format("%02d", ex.number) .. ": " .. ex.slug:gsub("_", " "))
+    print("  Exercise " .. string.format("%03d", ex.number) .. ": " .. ex.slug:gsub("_", " "))
     print("═══════════════════════════════════════════════════════════════")
     print()
     local code = M.read_file(ex.path)
@@ -183,7 +183,7 @@ function M.run_exercise(exercise_num)
             print("  The exercise contains TODO values that need to be filled in.")
             print()
             print("  Edit: " .. ex.path)
-            print("  Hint: lua run.lua hint " .. string.format("%02d", ex.number))
+            print("  Hint: lua run.lua hint " .. string.format("%03d", ex.number))
             print()
             return false
         else
@@ -191,13 +191,13 @@ function M.run_exercise(exercise_num)
             print("  Runtime error: " .. msg)
             print()
             print("  Edit: " .. ex.path)
-            print("  Hint: lua run.lua hint " .. string.format("%02d", ex.number))
+            print("  Hint: lua run.lua hint " .. string.format("%03d", ex.number))
             print()
             return false
         end
     end
     print()
-    print("  ✓ Exercise " .. string.format("%02d", ex.number) .. " completed!")
+    print("  ✓ Exercise " .. string.format("%03d", ex.number) .. " completed!")
     print()
     progress.mark_complete(ex.number)
     return true
@@ -226,7 +226,7 @@ function M.list_exercises()
     for _, ex in ipairs(exercises) do
         local status = completed[ex.number] and "✓" or "○"
         local title = ex.slug:gsub("_", " ")
-        print(string.format("  %02d  %s     %s", ex.number, status, title))
+        print(string.format("  %03d  %s     %s", ex.number, status, title))
     end
     print()
     local total = #exercises
