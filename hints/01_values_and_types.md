@@ -10,5 +10,5 @@ Lua has 8 basic types: nil, boolean, number, string, function, userdata, thread,
 
 ## Hint 3
 
-A number without a decimal point is an integer type. 'print' is a function, {} creates a table.
+A number (like 42) is always type 'number' — the subtype is 'integer'. 'print' is a function, {} creates a table.
 

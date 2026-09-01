@@ -28,7 +28,7 @@ This course targets Lua 5.5 and uses features introduced in 5.3–5.5 including:
 - Integer/float distinction (`math.type`)
 - Bitwise operators (`&`, `|`, `~`, `<<`, `>>`)
 - Floor division (`//`)
-- Compound assignment (`+=`, `-=`, etc.)
+- Compound assignment patterns (`x = x + n`)
 - `<close>` variables (to-be-closed)
 - `global` declaration mode
 - UTF-8 library
@@ -156,7 +156,7 @@ lua-lings/
 Ensure Lua 5.5 is installed and in your PATH. Run `lua -v` to verify.
 
 ### "syntax error" on an exercise
-Check that you're using Lua 5.5. Some features (like compound assignment) require 5.4+.
+Check that you're using Lua 5.5. Some features (like bitwise operators and `<close>` variables) require 5.3+.
 
 ### Exercises seem to have no output
 The runner only shows output when something goes wrong or when you complete an exercise. A successful run shows a completion message.
