@@ -1,6 +1,9 @@
 -- Exercise 54: Lua 5.5 — __pairs Metamethod
+-- 练习 54：Lua 5.5 —— __pairs 元方法
 -- __pairs controls how pairs() iterates over a table.
+-- __pairs 控制 pairs() 如何遍历表。
 -- Note: ipairs() does not use metamethods — it uses its own built-in logic.
+-- 注意：ipairs() 不使用元方法，它使用自己的内置逻辑。
 
 local CustomRange = {}
 CustomRange.__index = CustomRange
@@ -29,8 +32,11 @@ assert(results[2] == TODO)
 assert(results[3] == TODO)
 
 -- ipairs() ignores __pairs and uses its own sequential logic
+-- ipairs() 忽略 __pairs，使用自己的顺序逻辑
 -- It iterates over consecutive integer keys starting at 1
+-- 它从 1 开始遍历连续的整数键
 -- Since our table has no numeric keys, ipairs finds nothing
+-- 因为我们的表没有数值键，所以 ipairs 什么也找不到
 local ipairs_count = 0
 for i, v in ipairs(range) do
     ipairs_count = ipairs_count + 1

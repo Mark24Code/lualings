@@ -1,7 +1,10 @@
 -- Exercise 97: Lua 5.5 — Table Concatenation Patterns
+-- 练习 97：Lua 5.5 —— 表拼接模式
 -- Combining table operations for common patterns.
+-- 组合表操作来实现常见模式。
 
 -- Flatten a nested table
+-- 展平嵌套表
 local function flatten(t)
     local result = {}
     local function recurse(inner)
@@ -24,6 +27,7 @@ assert(flat[1] == TODO)
 assert(flat[6] == TODO)
 
 -- Create a lookup table from two arrays
+-- 从两个数组创建查找表
 local keys = {"a", "b", "c"}
 local values = {1, 2, 3}
 local lookup = {}
@@ -34,6 +38,7 @@ assert(lookup.a == TODO)
 assert(lookup.c == TODO)
 
 -- Filter with index
+-- 带索引过滤
 local function filter_with_index(t, pred)
     local result = {}
     for i, v in ipairs(t) do

@@ -1,7 +1,10 @@
 -- Exercise 72: Coroutine Control Flow
+-- 练习 72：协程控制流
 -- Coroutines can be used to implement generators, producers, and consumers.
+-- 协程可用于实现生成器、生产者和消费者。
 
 -- A generator that produces Fibonacci numbers
+-- 一个生成斐波那契数列的生成器
 local function fibonacci()
     local a, b = 0, 1
     return coroutine.create(function()
@@ -24,6 +27,7 @@ assert(results[3] == TODO)
 assert(results[8] == TODO)
 
 -- A producer-consumer pattern
+-- 生产者-消费者模式
 local function producer()
     local co = coroutine.create(function()
         for i = 1, 5 do

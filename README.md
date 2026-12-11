@@ -37,25 +37,25 @@ This course targets Lua 5.5 and uses features introduced in 5.3–5.5 including:
 ### Installing Lua 5.5
 
 ```bash
-# From source
+# From source / 从源码安装
 curl -L -R -O https://www.lua.org/ftp/lua-5.5.1.tar.gz
 tar zxf lua-5.5.1.tar.gz
 cd lua-5.5.1
 make linux && make install
 
-# Verify
+# Verify / 验证
 lua -v
-# Should show: Lua 5.5.x
+# Should show: Lua 5.5.x / 应显示：Lua 5.5.x
 ```
 
 ## Quick Start
 
 ```bash
-# Clone the repository
+# Clone the repository / 克隆仓库
 git clone https://github.com/yourusername/lua-lings.git
 cd lua-lings
 
-# Run the first exercise
+# Run the first exercise / 运行第一个练习
 lua run.lua
 ```
 
@@ -87,10 +87,10 @@ That's it! You should see the first exercise with a `TODO` marker.
 Each exercise has multiple hints that progress from subtle to explicit:
 
 ```bash
-# Show all hints
+# Show all hints / 显示所有提示
 lua run.lua hint 07
 
-# Show only the first 2 hints
+# Show only the first 2 hints / 只显示前 2 条提示
 lua run.lua hint 07 2
 ```
 
@@ -107,10 +107,10 @@ lua run.lua explain 07
 Progress is stored in `.lua-lings-progress` in the repository root. Each completed exercise number is recorded on its own line.
 
 ```bash
-# Check progress
+# Check progress / 查看进度
 lua run.lua list
 
-# Reset everything
+# Reset everything / 重置全部进度
 lua run.lua reset
 ```
 
@@ -118,17 +118,17 @@ lua run.lua reset
 
 ```
 lua-lings/
-├── run.lua                  # Main entry point
-├── lessons/                 # Exercise files (01–100)
+├── run.lua                  # Main entry point / 主入口
+├── lessons/                 # Exercise files (01–100) / 练习文件（01–100）
 │   ├── 01_values_and_types.lua
 │   ├── 02_nil.lua
 │   └── ...
-├── hints/                   # Hint files
-├── explanations/            # Explanation files
+├── hints/                   # Hint files / 提示文件
+├── explanations/            # Explanation files / 讲解文件
 ├── lib/
-│   ├── runner.lua           # Exercise runner logic
-│   ├── progress.lua         # Progress tracking
-│   └── assertions.lua       # Test helpers
+│   ├── runner.lua           # Exercise runner logic / 练习运行器逻辑
+│   ├── progress.lua         # Progress tracking / 进度跟踪
+│   └── assertions.lua       # Test helpers / 测试辅助函数
 ├── tests/
 │   └── test_infrastructure.lua
 ├── README.md

@@ -1,5 +1,7 @@
 -- Exercise 50: __call Metamethod
+-- 练习 50：__call 元方法
 -- __call makes a table callable like a function.
+-- __call 让表可以像函数一样被调用。
 
 local counter = {
     value = 0,
@@ -9,7 +11,7 @@ local counter = {
     end
 }
 
-setmetatable(counter, counter)  -- self-referential metatable
+setmetatable(counter, counter)  -- self-referential metatable / 自引用元表
 
 assert(counter() == TODO)
 assert(counter() == TODO)
@@ -17,6 +19,7 @@ assert(counter(5) == TODO)
 assert(counter.value == TODO)
 
 -- A more practical example: a "callable" object
+-- 一个更实用的例子：“可调用”对象
 local adder = {}
 adder.__index = adder
 

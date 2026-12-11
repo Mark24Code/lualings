@@ -1,7 +1,10 @@
 -- Exercise 75: Closures as Iterators
+-- 练习 75：将闭包用作迭代器
 -- You can create iterator functions using closures.
+-- 你可以使用闭包创建迭代器函数。
 
 -- A range iterator
+-- 一个范围迭代器
 local function range(start, stop, step)
     step = step or 1
     local current = start - step
@@ -28,6 +31,7 @@ assert(result[1] == TODO)
 assert(result[2] == TODO)
 
 -- A stateful iterator that remembers its position
+-- 一个记住自身位置的有状态迭代器
 local function sliding_window(t, size)
     local pos = 0
     return function()

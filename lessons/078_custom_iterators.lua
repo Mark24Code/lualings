@@ -1,7 +1,10 @@
 -- Exercise 78: Custom Iterators
+-- 练习 78：自定义迭代器
 -- You can build any iterator pattern using the generic-for protocol.
+-- 使用泛型 for 协议可以构建任意迭代器模式。
 
 -- An iterator that yields permutations
+-- 一个生成排列的迭代器
 local function permutations(t)
     local n = #t
     local indices = {}
@@ -16,6 +19,7 @@ local function permutations(t)
             return result
         end
         -- Simple permutation generation (next_permutation logic)
+        -- 简单的排列生成（next_permutation 逻辑）
         local i = n - 1
         while i > 0 and indices[i] > indices[i + 1] do
             i = i - 1
@@ -40,9 +44,10 @@ local count = 0
 for perm in permutations({1, 2, 3}) do
     count = count + 1
 end
-assert(count == TODO)  -- 3! = 6
+assert(count == TODO)  -- 3! = 6 / 3! 等于 6
 
 -- An iterator that cycles through values
+-- 一个循环遍历值的迭代器
 local function cycle(t)
     local i = 0
     return function()
@@ -59,4 +64,4 @@ for v in cycle({"a", "b", "c"}) do
 end
 assert(#results == TODO)
 assert(results[1] == TODO)
-assert(results[4] == TODO)  -- cycled back
+assert(results[4] == TODO)  -- cycled back / 循环回到开头

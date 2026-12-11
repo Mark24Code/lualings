@@ -1,6 +1,9 @@
 -- Exercise 53: Comparison and Concatenation Metamethods
+-- 练习 53：比较与拼接元方法
 -- __eq, __lt, __le control comparison behavior.
+-- __eq、__lt、__le 控制比较行为。
 -- __concat controls the .. operator.
+-- __concat 控制 .. 运算符。
 
 local Money = {}
 Money.__index = Money

@@ -1,6 +1,9 @@
 -- Exercise 52: Arithmetic Metamethods
+-- 练习 52：算术元方法
 -- Lua calls metamethods when arithmetic operators are applied to values
+-- 当算术运算符作用于那些原生不支持这些运算的值时，
 -- that don't natively support those operations.
+-- Lua 会调用元方法。
 
 local Vector = {}
 Vector.__index = Vector

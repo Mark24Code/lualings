@@ -1,13 +1,16 @@
 #!/usr/bin/env lua
 
 -- Infrastructure tests for lua-lings
+-- lua-lings 的基础设施测试
 -- Tests: exercise discovery, execution, hints, explanations, progress, etc.
+-- 测试内容：练习发现、执行、提示、讲解、进度等。
 
 local script_path = arg[0]:match("^@(.*)") or arg[0]
 local script_dir = script_path:match("^(.-)[^/\\]*$")
 if script_dir == "" then script_dir = "./" end
 
 -- Determine repo root (parent of tests/)
+-- 确定仓库根目录（tests/ 的父目录）
 local repo_root = script_dir .. "../"
 if not repo_root:match("/$") then repo_root = repo_root .. "/" end
 
@@ -55,6 +58,7 @@ print("  ═══════════════════════�
 print()
 
 -- Test 1: Exercise discovery
+-- 测试 1：练习发现
 test("discover_exercises finds all exercises", function()
     local exercises = runner.discover_exercises()
     assert_eq(#exercises, 100, "should find 100 exercises")
@@ -101,6 +105,7 @@ test("exercises directory contains .lua files", function()
 end)
 
 -- Test 2: Exercise execution
+-- 测试 2：练习执行
 test("syntax check all exercise files", function()
     local exercises = runner.discover_exercises()
     for _, ex in ipairs(exercises) do
@@ -120,6 +125,7 @@ test("exercise files contain TODO markers", function()
 end)
 
 -- Test 3: Progress tracking
+-- 测试 3：进度跟踪
 test("progress starts empty", function()
     progress.reset()
     local completed = progress.get_completed()
@@ -157,6 +163,7 @@ test("reset clears progress", function()
 end)
 
 -- Test 4: Hint system
+-- 测试 4：提示系统
 test("hints exist for exercise 1", function()
     local content = runner.read_file(repo_root .. "hints/001_values_and_types.md")
     assert_true(content ~= nil, "hint file should exist")
@@ -190,6 +197,7 @@ test("all 100 exercises have explanation files", function()
 end)
 
 -- Test 5: Assertions library
+-- 测试 5：断言库
 test("assertions library works", function()
     local assertions = require("lib.assertions")
     assertions.reset_counts()
@@ -212,6 +220,7 @@ test("assertions library catches failures", function()
 end)
 
 -- Test 6: Runner commands
+-- 测试 6：运行器命令
 test("runner can read exercise files", function()
     local code = runner.read_file(repo_root .. "lessons/001_values_and_types.lua")
     assert_true(code ~= nil, "should read exercise file")
@@ -237,6 +246,7 @@ test("runner discovers all explanation files", function()
 end)
 
 -- Test 7: get_next_exercise
+-- 测试 7：get_next_exercise
 test("get_next_exercise returns first incomplete", function()
     progress.reset()
     local ex = runner.get_next_exercise()
@@ -264,6 +274,7 @@ test("get_next_exercise returns nil when all complete", function()
 end)
 
 -- Test 8: File structure
+-- 测试 8：文件结构
 test("README exists", function()
     local content = runner.read_file(repo_root .. "README.md")
     assert_true(content ~= nil, "README.md should exist")
@@ -289,6 +300,7 @@ test("lib directory has all modules", function()
 end)
 
 -- Test 9: Lua syntax of all hint/explanation files (just check they're readable)
+-- 测试 9：所有提示/讲解文件的 Lua 语法（仅检查是否可读）
 test("all hint files are readable", function()
     local p = io.popen('ls "' .. repo_root .. 'hints/"*.md')
     for line in p:lines() do
@@ -308,6 +320,7 @@ test("all explanation files are readable", function()
 end)
 
 -- Summary
+-- 汇总
 print()
 print("  ══════════════════════════════")
 print(string.format("  Results: %d/%d passed", passed, total))
@@ -318,6 +331,7 @@ print("  ═══════════════════════�
 print()
 
 -- Reset progress after tests
+-- 测试结束后重置进度
 progress.reset()
 
 os.exit(failed > 0 and 1 or 0)
