@@ -29,11 +29,11 @@ assert(b == 20)
 local function use_two(m, n)
     return m + n
 end
-assert(use_two(get_position()) == TODO)
+assert(use_two(get_position()) == 30)
 
 -- In a table constructor: all values are kept
 -- 在表构造式中：所有值都会被保留
 local t = {get_position()}
-assert(t[1] == TODO)
-assert(t[2] == TODO)
-assert(t[3] == TODO)
+assert(t[1] == 10)
+assert(t[2] == 20)
+assert(t[3] == 30)

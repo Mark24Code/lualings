@@ -10,13 +10,14 @@ end
 -- When NOT the last expression, only the first value is used
 -- 当不是最后一个表达式时，只使用第一个值
 local a = multi()
-assert(a == TODO)
+assert(a == 1)
 
 -- When the LAST expression, all values are kept
 -- 当是最后一个表达式时，所有值都会被保留
-local p, q = 10, multi()
-assert(p == TODO)
-assert(q == TODO)
+local p, q, x, y = 10, multi()
+assert(p == 10)
+assert(q == 1)
+
 
 -- In a return statement, all values are returned
 -- 在 return 语句中，所有值都会被返回
@@ -24,9 +25,9 @@ local function wrapper()
     return multi()
 end
 local r, s, t = wrapper()
-assert(r == TODO)
-assert(s == TODO)
-assert(t == TODO)
+assert(r == 1)
+assert(s == 2)
+assert(t == 3)
 
 -- But if there's a comma after, only first value is used
 -- 但如果在后面有逗号，则只使用第一个值
@@ -34,6 +35,6 @@ local function wrapper2()
     return multi(), nil
 end
 local u, v, w = wrapper2()
-assert(u == TODO)
-assert(v == TODO)
-assert(w == TODO)
+assert(u == 1)
+assert(v == nil)
+assert(w == nil)
