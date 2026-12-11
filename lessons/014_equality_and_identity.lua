@@ -11,11 +11,11 @@ local c = a
 
 -- Two tables with the same contents are NOT equal.
 -- 内容相同的两个表并不相等。
-assert(a == b == TODO)
+assert(a == b == false)
 
 -- c points to the same table as a.
 -- c 指向与 a 相同的表。
-assert(a == c == TODO)
+assert(a == c == true)
 
 -- Functions follow the same rule.
 -- 函数遵循同样的规则。
@@ -23,11 +23,11 @@ local function f() return 1 end
 local function g() return 1 end
 local h = f
 
-assert(f == g == TODO)
-assert(f == h == TODO)
+assert(f == g == false)
+assert(f == h == true)
 
 -- Numbers and strings use value equality.
 -- 数值和字符串使用值相等性。
-assert(1 == 1.0 == TODO)       -- same numeric value / 数值相同
-assert("1" == 1 == TODO)       -- different types / 类型不同
-assert("hello" == "hello" == TODO)
+assert(1 == 1.0 == true)       -- same numeric value / 数值相同
+assert("1" == 1 == false)       -- different types / 类型不同
+assert("hello" == "hello" == true)
