@@ -16,15 +16,15 @@ assert(s2 == s3)
 
 -- TODO: Predict the values of these expressions.
 -- TODO：预测这些表达式的值。
-assert(#s1 == TODO)          -- length of "hello" / "hello" 的长度
-assert("hello" .. " world" == TODO)  -- concatenation / 拼接
-assert(string.rep("ha", 3) == TODO)  -- repetition / 重复
-assert(string.upper("hello") == TODO) -- uppercase / 转为大写
-assert(string.sub("hello", 2, 4) == TODO) -- substring / 子串
+assert(#s1 == 5)          -- length of "hello" / "hello" 的长度
+assert("hello" .. " world" == "hello world")  -- concatenation / 拼接
+assert(string.rep("ha", 3) == "hahaha")  -- repetition / 重复
+assert(string.upper("hello") == "HELLO") -- uppercase / 转为大写
+assert(string.sub("hello", 2, 4) == "ell") -- substring / 子串
 
 -- Strings are immutable — operations return NEW strings.
 -- 字符串不可变——操作会返回新的字符串。
 local original = "hello"
 local modified = string.upper(original)
-assert(original == TODO)   -- still lowercase? / 仍然是全小写？
-assert(modified == TODO)   -- uppercased / 已转为大写
+assert(original == "hello")   -- still lowercase? / 仍然是全小写？
+assert(modified == "HELLO")   -- uppercased / 已转为大写

@@ -21,10 +21,10 @@ assert(type(e) == "number")
 
 -- TODO: Use math.type() to check the numeric subtype.
 -- TODO：使用 math.type() 检查数值子类型。
-assert(math.type(i) == "TODO")
-assert(math.type(f) == "TODO")
-assert(math.type(h) == "TODO")
-assert(math.type(e) == "TODO")
+assert(math.type(i) == "integer")
+assert(math.type(f) == "float")
+assert(math.type(h) == "integer")
+assert(math.type(e) == "float")
 
 -- Integer and float with the same value are equal...
 -- 值相同的整数和浮点数相等……
@@ -36,11 +36,11 @@ assert(math.type(42) ~= math.type(42.0))
 -- Division always produces a float in Lua 5.5
 -- 在 Lua 5.5 中，除法总是产生浮点数
 local result = 10 / 4
-assert(math.type(result) == "TODO")
-assert(result == "TODO")
+assert(math.type(result) == "float")
+assert(result == 2.5 )
 
 -- Floor division (//) produces an integer
 -- 向下取整除法（//）产生整数
 local floor_result = 10 // 4
-assert(math.type(floor_result) == "TODO")
-assert(floor_result == "TODO")
+assert(math.type(floor_result) == "integer")
+assert(floor_result == 2)

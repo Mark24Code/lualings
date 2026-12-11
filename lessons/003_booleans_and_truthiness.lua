@@ -10,16 +10,16 @@
 -- Remember: 0 is truthy! Empty string "" is truthy!
 -- 记住：0 是真值！空字符串 "" 也是真值！
 
-assert(not false == TODO)
-assert(not nil == TODO)
-assert(not 0 == TODO)
-assert(not "" == TODO)
-assert(not "hello" == TODO)
+assert(not false == true)
+assert(not nil == true)
+assert(not 0 == false)
+assert(not "" == false)
+assert(not "hello" == false)
 
 -- Short-circuit evaluation with 'and' and 'or'
 -- 使用 'and' 和 'or' 的短路求值
-assert((true and "yes") == TODO)
-assert((false and "yes") == TODO)
-assert((nil or "default") == TODO)
-assert((0 or "default") == TODO)
-assert(("first" and "second") == TODO)
+assert((true and "yes") == "yes")
+assert((false and "yes") == false)
+assert((nil or "default") == "default")
+assert((0 or "default") == 0)
+assert(("first" and "second") == "second")

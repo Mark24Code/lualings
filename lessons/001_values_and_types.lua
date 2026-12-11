@@ -19,9 +19,9 @@ local t4 = type(w) -- What type is nil? / nil 是什么类型？
 local t5 = type(print) -- What type is print? / print 是什么类型？
 local t6 = type({}) -- What type is an empty table? / 空表是什么类型？
 
-assert(t1 == TODO)
-assert(t2 == TODO)
-assert(t3 == TODO)
-assert(t4 == TODO)
-assert(t5 == TODO)
-assert(t6 == TODO)
+assert(t1 == "number")
+assert(t2 == "string")
+assert(t3 == "boolean")
+assert(t4 == "nil")
+assert(t5 == "function")
+assert(t6 == "table")

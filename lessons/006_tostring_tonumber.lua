@@ -9,28 +9,28 @@
 
 -- tostring()
 -- tostring() 函数
-assert(tostring(42) == TODO)
-assert(tostring(true) == TODO)
-assert(tostring(nil) == TODO)
-assert(tostring(3.14) == TODO)
+assert(tostring(42) == "42")
+assert(tostring(true) == "true")
+assert(tostring(nil) == "nil")
+assert(tostring(3.14) == "3.14")
 
 -- tonumber()
 -- tonumber() 函数
-assert(tonumber("42") == TODO)
-assert(tonumber("3.14") == TODO)
-assert(tonumber("0xFF") == TODO)    -- hex / 十六进制
-assert(tonumber("1e3") == TODO)     -- scientific / 科学计数法
+assert(tonumber("42") == 42)
+assert(tonumber("3.14") == 3.14)
+assert(tonumber("0xFF") == 0xFF)    -- hex / 十六进制
+assert(tonumber("1e3") == 1e3)     -- scientific / 科学计数法
 
 -- tonumber returns nil for invalid input
 -- 对于无效输入，tonumber 返回 nil
-assert(tonumber("hello") == TODO)
-assert(tonumber("") == TODO)
-assert(tonumber("12abc") == TODO)
+assert(tonumber("hello") == nil)
+assert(tonumber("") == nil)
+assert(tonumber("12abc") == nil)
 
 -- Converting a number to string and back
 -- 将数值转换为字符串再转换回来
 local n = 42
 local s = tostring(n)
 local back = tonumber(s)
-assert(type(s) == TODO)
-assert(back == TODO)
+assert(type(s) == "string")
+assert(back == 42)

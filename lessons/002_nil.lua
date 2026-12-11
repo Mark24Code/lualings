@@ -17,13 +17,13 @@ local d = ""
 -- Hint: All other values (including 0 and "") are truthy.
 -- 提示：所有其他值（包括 0 和 ""）都是真值。
 
-assert((a == nil) == TODO)
-assert((b == nil) == TODO)
-assert((c == nil) == TODO)
-assert((d == nil) == TODO)
+assert((a == nil) == true)
+assert((b == nil) == false)
+assert((c == nil) == false)
+assert((d == nil) == false)
 
 -- What happens when you access a table key that doesn't exist?
 -- 访问表中不存在的键时会发生什么？
 local t = { foo = 1 }
-assert(t.foo == TODO)
-assert(t.bar == TODO)
+assert(t.foo == 1)
+assert(t.bar == nil)
