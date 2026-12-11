@@ -13,7 +13,8 @@ while i <= 5 do
     sum = sum + i
     i = i + 1
 end
-assert(sum == TODO)
+
+assert(sum == 15)
 
 -- repeat/until: the condition is checked AFTER the body
 -- repeat/until：条件在循环体之后检查
@@ -24,18 +25,19 @@ repeat
     value = attempts * attempts
 until value > 20
 
-assert(attempts == TODO)
-assert(value == TODO)
+
+assert(attempts == 5)
+assert(value == 25)
 
 -- repeat/until can access variables declared inside the loop
 -- repeat/until 可以访问在循环内部声明的变量
 local found = false
 local nums = {3, 7, 2, 9, 5}
 local j = 1
-local result
+
 repeat
     result = nums[j]
     j = j + 1
 until result == 9 or j > #nums
 
-assert(result == TODO)
+assert(result == 9)

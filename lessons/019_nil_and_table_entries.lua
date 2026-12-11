@@ -9,13 +9,13 @@ local t = {a = 1, b = 2, c = 3}
 
 -- Accessing missing keys
 -- 访问缺失的键
-assert(t.a == TODO)
-assert(t.d == TODO)
+assert(t.a == 1)
+assert(t.d == nil)
 
 -- Removing an entry by setting to nil
 -- 通过设为 nil 来移除条目
 t.b = nil
-assert(t.b == TODO)
+assert(t.b == nil)
 
 -- pairs() skips nil values
 -- pairs() 会跳过 nil 值
@@ -23,15 +23,15 @@ local count = 0
 for k, v in pairs(t) do
     count = count + 1
 end
-assert(count == TODO)
+assert(count == 2)
 
 -- Adding new entries dynamically
 -- 动态添加新条目
 t.new_key = "new value"
-assert(t.new_key == TODO)
-assert(t["new_key"] == TODO)
+assert(t.new_key == "new value")
+assert(t["new_key"] == "new value")
 
 -- The 'in' operator checks for nil
 -- “in” 运算符用于检查是否为 nil
-assert((t.a ~= nil) == TODO)
-assert((t.d ~= nil) == TODO)
+assert((t.a ~= nil) == true)
+assert((t.d ~= nil) == false)

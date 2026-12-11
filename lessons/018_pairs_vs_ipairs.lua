@@ -13,7 +13,8 @@ local ipairs_result = {}
 for i, v in ipairs(t) do
     ipairs_result[i] = v
 end
-assert(#ipairs_result == TODO)
+
+assert(#ipairs_result == 3)
 
 -- pairs visits every key-value pair (order not guaranteed for non-sequences)
 -- pairs 会访问每一个键值对（非序列表的顺序不保证）
@@ -21,9 +22,10 @@ local pairs_keys = {}
 for k, v in pairs(t) do
     pairs_keys[tostring(k)] = true
 end
-assert(pairs_keys["1"] == TODO)
-assert(pairs_keys["name"] == TODO)
-assert(pairs_keys["2"] == TODO)
+
+assert(pairs_keys["1"] == true)
+assert(pairs_keys["name"] == true)
+assert(pairs_keys["2"] == true)
 
 -- ipairs only follows the integer sequence
 -- ipairs 只遍历整数序列
@@ -34,4 +36,4 @@ for i, v in ipairs(sparse) do
 end
 -- ipairs stops at index 2 because index 3 is nil
 -- ipairs 在索引 2 停止，因为索引 3 是 nil
-assert(#sparse_ipairs == TODO)
+assert(#sparse_ipairs == 2)

@@ -11,7 +11,7 @@ local sum = 0
 for i = 1, 5 do
     sum = sum + i
 end
-assert(sum == TODO)
+assert(sum == 15)
 
 -- Counting with a step
 -- 带步长计数
@@ -19,7 +19,7 @@ local evens = 0
 for i = 2, 10, 2 do
     evens = evens + 1
 end
-assert(evens == TODO)
+assert(evens == 5)
 
 -- Counting down (step is negative)
 -- 向下计数（步长为负）
@@ -27,14 +27,14 @@ local countdown = {}
 for i = 5, 1, -1 do
     countdown[#countdown + 1] = i
 end
-assert(countdown[1] == TODO)
-assert(countdown[5] == TODO)
+assert(countdown[1] == 5)
+assert(countdown[5] == 1)
 
 -- The loop variable is local to the loop body
 -- 循环变量在循环体内是局部的
 local k = 100
 for k = 1, 3 do end
-assert(k == TODO)  -- still 100! / 仍然是 100！
+assert(k == 100)  -- still 100! / 仍然是 100！
 
 -- Float step
 -- 浮点步长
@@ -42,5 +42,5 @@ local values = {}
 for i = 0, 1, 0.5 do
     values[#values + 1] = i
 end
-assert(#values == TODO)
-assert(values[3] == TODO)
+assert(#values == 3)
+assert(values[3] == 1)

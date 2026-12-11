@@ -12,7 +12,7 @@ local x = 10
 if x > 5 then
     x = x * 2
 end
-assert(x == TODO)
+assert(x == 20)
 
 -- if/else
 -- if/else 分支
@@ -22,7 +22,7 @@ if y > 5 then
 else
     y = "small"
 end
-assert(y == TODO)
+assert(y == "small")
 
 -- if/elseif/else chain
 -- if/elseif/else 链
@@ -35,7 +35,7 @@ elseif z < 20 then
 else
     label = "high"
 end
-assert(label == TODO)
+assert(label == "medium")
 
 -- Truthiness: 0 and "" are true!
 -- 真值性：0 和 "" 都是真！
