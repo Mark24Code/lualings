@@ -6,26 +6,26 @@
 -- Simple multiple assignment
 -- 简单的多重赋值
 local a, b, c = 1, 2, 3
-assert(a == TODO)
-assert(b == TODO)
-assert(c == TODO)
+assert(a == 1)
+assert(b == 2)
+assert(c == 3)
 
 -- Fewer values than variables: extra variables get nil
 -- 值少于变量：多余的变量得到 nil
 local x, y, z = 1
-assert(x == TODO)
-assert(y == TODO)
-assert(z == TODO)
+assert(x == 1)
+assert(y == nil)
+assert(z == nil)
 
 -- More values than variables: extra values are discarded
 -- 值多于变量：多余的值被丢弃
 local p, q = 1, 2, 3
-assert(p == TODO)
-assert(q == TODO)
+assert(p == 1)
+assert(q == 2)
 
 -- Swapping values without a temporary variable
 -- 不使用临时变量交换值
 local m, n = 10, 20
 m, n = n, m
-assert(m == TODO)
-assert(n == TODO)
+assert(m == 20)
+assert(n == 10)
