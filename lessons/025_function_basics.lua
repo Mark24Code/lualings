@@ -11,7 +11,7 @@ local function add(a, b)
     return a + b
 end
 
-assert(add(2, 3) == TODO)
+assert(add(2, 3) == 5)
 
 -- Functions as values (anonymous functions)
 -- 函数作为值（匿名函数）
@@ -19,7 +19,7 @@ local multiply = function(a, b)
     return a * b
 end
 
-assert(multiply(4, 5) == TODO)
+assert(multiply(4, 5) == 20)
 
 -- Functions in tables
 -- 表中的函数
@@ -28,8 +28,8 @@ local ops = {
     sub = function(a, b) return a - b end,
 }
 
-assert(ops.add(10, 3) == TODO)
-assert(ops.sub(10, 3) == TODO)
+assert(ops.add(10, 3) == 13)
+assert(ops.sub(10, 3) == 7)
 
 -- Functions can return functions
 -- 函数可以返回函数
@@ -40,5 +40,5 @@ local function make_adder(n)
 end
 
 local add5 = make_adder(5)
-assert(add5(10) == TODO)
-assert(add5(20) == TODO)
+assert(add5(10) == 15)
+assert(add5(20) == 25)

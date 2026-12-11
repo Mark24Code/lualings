@@ -12,15 +12,15 @@ end
 -- In a direct assignment: all values are kept
 -- 在直接赋值中：所有值都会被保留
 local x, y, z = get_position()
-assert(x == TODO)
-assert(y == TODO)
-assert(z == TODO)
+assert(x == 10)
+assert(y == 20)
+assert(z == 30)
 
 -- Fewer variables: only the first N values are kept
 -- 变量较少时：只保留前 N 个值
 local a, b = get_position()
-assert(a == TODO)
-assert(b == TODO)
+assert(a == 10)
+assert(b == 20)
 
 -- As arguments to another function: all values are passed
 -- 作为另一个函数的实参时：所有值都会被传递

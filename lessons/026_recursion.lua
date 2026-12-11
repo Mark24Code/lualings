@@ -10,10 +10,11 @@ local function factorial(n)
     return n * factorial(n - 1)
 end
 
-assert(factorial(0) == TODO)
-assert(factorial(1) == TODO)
-assert(factorial(5) == TODO)
-assert(factorial(10) == TODO)
+
+assert(factorial(0) == 1)
+assert(factorial(1) == 1)
+assert(factorial(5) == 120)
+assert(factorial(10) == 3628800)
 
 -- Mutual recursion: two functions calling each other
 -- 相互递归：两个函数互相调用
@@ -27,6 +28,6 @@ function is_odd(n)
     return is_even(n - 1)
 end
 
-assert(is_even(4) == TODO)
-assert(is_odd(7) == TODO)
-assert(is_even(0) == TODO)
+assert(is_even(4) == true)
+assert(is_odd(7) == true)
+assert(is_even(0) == true)
