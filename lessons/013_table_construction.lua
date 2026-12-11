@@ -8,33 +8,33 @@
 -- Empty table
 -- 空表
 local empty = {}
-assert(type(empty) == TODO)
+assert(type(empty) == "table")
 
 -- Array-style (integer-indexed)
 -- 数组风格（整数索引）
 local arr = {10, 20, 30}
-assert(arr[1] == TODO)
-assert(arr[2] == TODO)
-assert(arr[3] == TODO)
+assert(arr[1] == 10)
+assert(arr[2] == 20)
+assert(arr[3] == 30)
 
 -- Dictionary-style (string-keyed)
 -- 字典风格（字符串键）
 local dict = {name = "Lua", version = 5.5}
-assert(dict.name == TODO)
-assert(dict["version"] == TODO)
+assert(dict.name == "Lua")
+assert(dict["version"] == 5.5)
 
 -- Mixed table
 -- 混合表
 local mixed = {1, 2, name = "test", [true] = "yes"}
-assert(mixed[1] == TODO)
-assert(mixed.name == TODO)
-assert(mixed[true] == TODO)
+assert(mixed[1] == 1)
+assert(mixed.name == "test")
+assert(mixed[true] == "yes")
 
 -- Computed keys
 -- 计算键
 local key = "score"
 local t = {[key] = 100}
-assert(t.score == TODO)
+assert(t.score == 100)
 
 -- Long table constructor (trailing comma is allowed)
 -- 长表构造器（允许尾随逗号）
@@ -43,4 +43,4 @@ local colors = {
     "green",
     "blue",
 }
-assert(#colors == TODO)
+assert(#colors == 3)

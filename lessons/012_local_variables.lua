@@ -17,9 +17,9 @@ local local_var = "I am local"
 -- TODO：预测每个代码块中会发生什么。
 do
     local inner = "inner value"
-    assert(global_var == TODO)
-    assert(local_var == TODO)
-    assert(inner == TODO)
+    assert(global_var == "I am global")
+    assert(local_var == "I am local")
+    assert(inner == "inner value")
 end
 
 -- After the block, 'inner' is no longer accessible.
@@ -33,9 +33,9 @@ end
 -- 新的代码块可以定义同名的新局部变量
 do
     local local_var = "overridden"
-    assert(local_var == TODO)
+    assert(local_var == "overridden")
 end
 
 -- The original local_var is still accessible here
 -- 原来的 local_var 在这里仍然可访问
-assert(local_var == TODO)
+assert(local_var == "I am local")
