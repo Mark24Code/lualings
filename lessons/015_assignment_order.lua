@@ -17,15 +17,16 @@ a[3] = 30
 -- a[i] 中的 i 会在 i 变成 4 之前先求值（得到 3）。
 i, a[i] = i + 1, 20
 
-assert(i == TODO)
-assert(a[3] == TODO)
-assert(a[4] == TODO)
+assert(i == 4)
+assert(a[3] == 20)
+assert(a[4] == nil)
+
 
 -- Circular assignment
 -- 循环赋值
 local x, y, z = 1, 2, 3
-x, y, z = y, z, x
+x, y, z = y, z, x  -- 2,3,1
 
-assert(x == TODO)
-assert(y == TODO)
-assert(z == TODO)
+assert(x == 2)
+assert(y == 3)
+assert(z == 1)
