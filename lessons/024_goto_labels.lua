@@ -13,7 +13,7 @@ x = x + 1
 if x < 5 then
     goto start
 end
-assert(x == TODO)
+assert(x == 5)
 
 -- Labels can be used for early exit from nested blocks
 -- 标签可用于从嵌套块中提前退出
@@ -27,7 +27,7 @@ do
     end
     ::done::
 end
-assert(result == TODO)
+assert(result == 42)
 
 -- goto can skip to a later label
 -- goto 可以跳到后面的标签
@@ -38,4 +38,4 @@ if v < 3 then
     goto again
 end
 ::skip::
-assert(v == TODO)
+assert(v == 3)

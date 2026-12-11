@@ -12,7 +12,7 @@ while true do
         break
     end
 end
-assert(n == TODO)
+assert(n == 10)
 
 -- break from for
 -- 从 for 中 break
@@ -23,7 +23,7 @@ for i = 1, 100 do
         break
     end
 end
-assert(last == TODO)
+assert(last == 51)
 
 -- break only exits the innermost loop
 -- break 只退出最内层循环
@@ -34,6 +34,9 @@ for i = 1, 3 do
         results[#results + 1] = i * 10 + j
     end
 end
-assert(#results == TODO)
-assert(results[1] == TODO)
-assert(results[2] == TODO)
+
+assert(#results == 3)
+
+
+assert(results[1] == 11)
+assert(results[2] == 21)
