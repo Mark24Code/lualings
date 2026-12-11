@@ -7,13 +7,13 @@
 
 -- Strings: straightforward byte count
 -- 字符串：直接就是字节数
-assert(#"hello" == TODO)
-assert(#"" == TODO)
+assert(#"hello" == 5)
+assert(#"" == 0)
 
 -- Tables: #t returns the boundary index
 -- 表：#t 返回边界索引
 local arr = {10, 20, 30, 40, 50}
-assert(#arr == TODO)
+assert(#arr == 5)
 
 -- A table with a hole (nil gap) has undefined behavior for #
 -- 有空洞（nil 间隙）的表对 # 的行为是未定义的
@@ -26,9 +26,9 @@ local sparse = {1, 2, nil, 4, 5}
 -- Non-sequence tables: # is unreliable
 -- 非序列表：# 不可靠
 local dict = {a = 1, b = 2, c = 3}
-assert(#dict == TODO)  -- 0 (no integer sequence starting at 1) / 0（没有从 1 开始的整数序列）
+assert(#dict == 0)  -- 0 (no integer sequence starting at 1) / 0（没有从 1 开始的整数序列）
 
 -- A table with only string keys
 -- 只有字符串键的表
 local named = {foo = "bar"}
-assert(#named == TODO)  -- 0 / 0（没有整数序列）
+assert(#named == 0)  -- 0 / 0（没有整数序列）

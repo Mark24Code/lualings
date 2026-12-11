@@ -11,20 +11,20 @@ local ref = original
 -- Modifying through one reference affects the other.
 -- 通过一个引用修改会影响另一个。
 ref[1] = 99
-assert(original[1] == TODO)
+assert(original[1] == 99)
 
 -- Assignment of tables copies the reference, not the data.
 -- 表的赋值复制的是引用，而不是数据。
 local a = {10}
 local b = a
 b[1] = 20
-assert(a[1] == TODO)
+assert(a[1] == 20)
 
 -- But creating a new table is independent.
 -- 但创建新表则是独立的。
 local c = {10}
 local d = {10}
-assert(c == d == TODO)  -- different objects! / 不同的对象！
+assert(c == d == false)  -- different objects! / 不同的对象！
 assert(c[1] == d[1])    -- but same contents / 但内容相同
 
 -- Functions are also objects
@@ -33,5 +33,5 @@ local function foo() return 42 end
 local bar = foo
 assert(foo == bar)
 bar = function() return 99 end
-assert(foo() == TODO)
-assert(bar() == TODO)
+assert(foo() == 42)
+assert(bar() == 99)
