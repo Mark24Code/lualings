@@ -8,9 +8,9 @@ local function varargs(...)
     return #args
 end
 
-assert(varargs() == TODO)
-assert(varargs(1) == TODO)
-assert(varargs(1, 2, 3) == TODO)
+assert(varargs() == 0)
+assert(varargs(1) == 1)
+assert(varargs(1, 2, 3) == 3)
 
 -- select('#', ...) returns the number of arguments
 -- select('#', ...) 返回实参的数量
